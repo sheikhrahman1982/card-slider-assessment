@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Accessible card slider assessment solution" />
+  <title>Accessible card slider</title>
+
+  <link rel="icon" href="https://designsystem.nsw.gov.au/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="slider.css" />
+  <script src="card-data.js" defer></script>
+  <script src="slider.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+    <div class="page-intro">
+      <h1>Accessible NSW card slider</h1>
+      <p>This refactored version uses clear controls, pagination, responsive breakpoints and an accessible modal dialog.</p>
+    </div>
+
+    <section class="card-slider" aria-labelledby="slider-title" aria-describedby="slider-help">
+      <div class="slider-header">
+        <div>
+          <h2 id="slider-title">Latest news and events</h2>
+          <p id="slider-help" class="slider-instructions">
+            Use the previous and next buttons, pagination, or keyboard arrow keys to browse cards. Select “Read more” to open details.
+          </p>
+        </div>
+
+        <div class="slider-controls" aria-label="Card slider controls">
+          <button type="button" class="control-button" id="previousButton" aria-controls="cardList">Previous</button>
+          <button type="button" class="control-button" id="nextButton" aria-controls="cardList">Next</button>
+        </div>
+      </div>
+
+      <div class="slider-viewport" tabindex="0" aria-label="Card list. Use left and right arrow keys to change page.">
+        <ol class="slider-list" id="cardList"></ol>
+      </div>
+
+      <div class="slider-footer">
+        <p class="slider-status" id="sliderStatus" aria-live="polite"></p>
+        <nav class="pagination" id="pagination" aria-label="Card slider pagination"></nav>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSummary">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modalTitle"></h2>
+          <p id="modalMeta"></p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseButton" aria-label="Close dialog">×</button>
+      </div>
+
+      <div class="modal-body">
+        <img id="modalImage" src="" alt="" />
+        <p id="modalSummary"></p>
+        <p id="modalDetail"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-button" id="modalFooterCloseButton">Close</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
